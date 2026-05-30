@@ -83,13 +83,14 @@ public class User implements UserDetails {
         return Collections.singletonList(role);
     }
 
+
     @Override
     public String getPassword() {
-        return null;
+        return password;
     }
 
     @Override
     public String getUsername() {
-        return null;
+        return username;
     }
 }

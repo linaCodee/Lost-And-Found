@@ -33,6 +33,21 @@ public class Item {
     private String place;
 
     private String phoneNumber;
+    @ManyToOne
+    private User user;
+    public Item(String title, String description, String place, String image, ItemStatus itemStatus, LocalDate date, Location location, String phoneNumber, User user) {
+        this.title = title;
+        this.place=place;
+        this.phoneNumber=phoneNumber;
+        this.description = description;
+        this.itemStatus = itemStatus;
+        this.date = date;
+        this.user=user;
+        this.location = location;
+        this.image=image;
+
+    }
+
     public Item(String title, String description, String place, String image, ItemStatus itemStatus, LocalDate date, Location location, String phoneNumber) {
         this.title = title;
         this.place=place;

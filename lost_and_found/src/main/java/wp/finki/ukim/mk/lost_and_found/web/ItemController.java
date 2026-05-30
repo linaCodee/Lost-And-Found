@@ -3,11 +3,13 @@ package wp.finki.ukim.mk.lost_and_found.web;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.Banner;
 import org.springframework.data.domain.Page;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import wp.finki.ukim.mk.lost_and_found.model.Item;
+import wp.finki.ukim.mk.lost_and_found.model.User;
 import wp.finki.ukim.mk.lost_and_found.model.enums.ItemStatus;
 import wp.finki.ukim.mk.lost_and_found.service.ItemService;
 import wp.finki.ukim.mk.lost_and_found.service.LocationService;
@@ -63,8 +65,9 @@ public class ItemController {
     }
 
     @GetMapping("/items/details/{id}")
-    public String details(@PathVariable Long id, Model model){
+    public String details(@PathVariable Long id, Model model, @AuthenticationPrincipal User user){
         model.addAttribute("item",itemService.findById(id));
+        model.addAttribute("currentUser",user);
         return "details";
     }
 
@@ -116,9 +119,10 @@ public class ItemController {
             @RequestParam(required = false) MultipartFile image,
             @RequestParam LocalDate date,
             @RequestParam Long locationId,
-            @RequestParam String phoneNumber
+            @RequestParam String phoneNumber,
+            @AuthenticationPrincipal User user
     ){
-        itemService.create(title,description,place,image,date,locationId,phoneNumber);
+        itemService.create(title,description,place,image,date,locationId,phoneNumber,user);
         return "redirect:/items/lost";
     }
 
@@ -132,6 +136,7 @@ public class ItemController {
             @RequestParam LocalDate date,
             @RequestParam Long locationId,
             @RequestParam String phoneNumber
+
     ){
         itemService.update(id,title,description,place,image,date,locationId,phoneNumber);
         return "redirect:/items/lost";

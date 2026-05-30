@@ -64,6 +64,8 @@
             <b>Место:</b>
             <div th:text="${item.place}"></div>
 
+            <b>Објавено од:</b>
+            <div><span th:text="${item.user.name}"></span> <span th:text="${item.user.surname}"></span></div>
             <b>Контакт телефон:</b>
             <div th:text="${item.phoneNumber}"></div>
 
@@ -73,7 +75,7 @@
                  alt="Item Image">
             <div th:if="${item.itemStatus.name()=='FOUND'}" class="alert alert-success mt-2">✅ Овој предмет е пронајден</div>
 
-            <div class="mt-3 d-flex gap-2 justify-content-end">
+            <div th:if="${currentUser!=null && item.user!=null && currentUser.username==item.user.username}" class="mt-3 d-flex gap-2 justify-content-end">
               <p th:if="${item.itemStatus.name()=='LOST'}" style="color: darkblue; font-weight: bolder">Доколку изгубеното е пронајдено селектирајте соодветно.</p>
               <form th:if="${item.itemStatus.name()=='LOST'}" th:action="@{'/items/found/{id}'(id=${item.id})}" method="post">
                 <button type="submit" class="mt-2 btn btn-outline-success">Пронајдено</button>

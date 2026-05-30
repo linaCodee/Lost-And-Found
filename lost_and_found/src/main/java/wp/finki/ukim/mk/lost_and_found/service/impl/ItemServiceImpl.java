@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import wp.finki.ukim.mk.lost_and_found.model.Item;
 import wp.finki.ukim.mk.lost_and_found.model.Location;
+import wp.finki.ukim.mk.lost_and_found.model.User;
 import wp.finki.ukim.mk.lost_and_found.model.enums.ItemStatus;
 import wp.finki.ukim.mk.lost_and_found.model.exceptions.ItemNotFoundException;
 import wp.finki.ukim.mk.lost_and_found.repository.ItemRepository;
@@ -45,7 +46,7 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public Item create(String title, String description, String place, MultipartFile image, LocalDate date, Long locationId, String phoneNumber) {
+    public Item create(String title, String description, String place, MultipartFile image, LocalDate date, Long locationId, String phoneNumber, User user) {
         String imageName=null;
 
         if (image!=null && !image.isEmpty()){
@@ -62,7 +63,7 @@ public class ItemServiceImpl implements ItemService {
         }
 
         Location location=locationService.findById(locationId);
-        Item item=new Item(title, description,place,imageName,ItemStatus.LOST,date,location,phoneNumber);
+        Item item=new Item(title, description,place,imageName,ItemStatus.LOST,date,location,phoneNumber, user);
         return itemRepository.save(item);
     }
 
