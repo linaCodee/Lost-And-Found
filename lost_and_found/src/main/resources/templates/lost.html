@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Изгубено</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <style>
+        body{
+            background: lightgray;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="d-flex flex-column">
+        <nav class="navbar navbar-expand-lg w-100 px-5">
+            <div class="container-fluid mx-5">
+                <a th:href="@{/}">
+                    <img class="navbar-brand" src="/image.png" alt="logo">
+                </a>
+                <form th:action="@{/items/add}">
+                    <button class="btn btn-primary">
+                        Пријави изгубено
+                    </button>
+                </form>
+            </div>
+        </nav>
+        <div class="container mb-4">
+                <div th:if="${page.getTotalElements()==0} ">
+                    <p class="display-4 text-center p-4">Нема податоци.</p>
+                </div>
+                <div th:if="${page.getTotalElements()>0}">
+                    <p class="alert alert-danger mt-4">Во оваа секција може да ги погледнете сите изгубени предмети.</p>
+
+                    <div class="row mt-3 row-gap-4">
+
+                    <div th:each="item:${page.getContent()}" class="col-4">
+                            <div class="col-4 justify-content-center ">
+                                <div class="card text-bg-light shadow" style="width: 18rem;">
+                                    <img class="card-img-top"
+                                         th:if="${item.image != null}"
+                                         th:src="@{'/uploads/' + ${item.image}}"
+                                         alt="Item Image">
+                                    <img class="card-img-top"
+                                    th:if="${item.image==null}"
+                                    th:src="@{'/lost.png'}"
+                                    alt="Default Image">
+                                    <div class="card-body">
+                                        <h5 class="card-title" th:text="${item.title}"></h5>
+                                        Општина: <span class="card-text" th:text="${item.location.municipality}"></span>
+                                        <br>
+                                        Датум: <span class="card-text text-secondary" th:text="${item.date}"></span>
+                                        <br/>
+                                        <a th:href="@{/items/details/{id}(id=${item.id})}" class="btn btn-primary">Детали</a>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

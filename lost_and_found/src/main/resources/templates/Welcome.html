@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lost&Found MK</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #top-section {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+
+
+            background-image: url("/abstract-shiny-lines-white-gray-minimal-background-design_84443-2824.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: darkblue;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+            font-size: 2.5rem;
+            font-weight: bold;
+            position: relative;
+        }
+
+
+        #top-section img{
+            color: darkblue;
+            position: relative;
+            z-index: 1;
+        }
+        #top-section button{
+            color: darkblue;
+            position: relative;
+            z-index: 1;
+        }
+        .center-buttons{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        #top-section button:hover{
+            background: darkblue;
+            color: white;
+        }
+        .custom-btn{
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            width: 250px;
+            height: 70px;
+            display: flex;
+        }
+
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div id="top-section" class="d-flex flex-column row">
+        <nav class="navbar navbar-expand-lg w-100 px-5">
+            <div class="container-fluid mx-5">
+                <a th:href="@{/}">
+                <img class="navbar-brand" src="/image.png">
+                </a>
+            </div>
+
+        </nav>
+        <div class="container">
+            <div class="flex-grow-1 d-flex align-items-center">
+                <div class="center-buttons d-flex gap-4">
+                    <th:block>
+                        <form th:action="@{/items/lost}">
+                        <button class="custom-btn" style="width: 250px">Изгубено</button>
+                        </form>
+                    </th:block>
+                    <th:block>
+                        <form th:action="@{/items/founded}">
+                       <button class="custom-btn " style="width: 250px">Пронајдено</button>
+                        </form>
+                    </th:block>
+                    <th:block>
+                        <form th:action="@{/items/add}">
+                        <button class="custom-btn" >Пријави изгубено</button>
+                        </form>
+                    </th:block>
+                    <th:block>
+                        <form th:action="@{/lostAndFound}">
+                            <button class="custom-btn">
+                            За нас
+                            </button>
+                        </form>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

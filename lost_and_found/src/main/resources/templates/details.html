@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    #top-section {
+      width: 100%;
+      height: 100vh;
+
+
+      background-image: url("/abstract-shiny-lines-white-gray-minimal-background-design_84443-2824.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: black;
+      position: relative;
+    }
+
+    #top-section::before{
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .aboutPage{
+      position: relative;
+
+      z-index: 2;
+    }
+    .aboutPage p{
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+<div class="container-fluid">
+  <div id="top-section" class=" flex-column">
+    <nav class="navbar navbar-expand-lg w-100 px-5">
+      <div class="container-fluid mx-5">
+        <a th:href="@{/}">
+          <img class="navbar-brand" src="/image.png">
+        </a>
+      </div>
+    </nav>
+    <div class="container aboutPage">
+      <div class="row mt-3 align-items-start">
+        <div class="container aboutPage d-flex justify-content-center align-items-center flex-grow-1">
+          <div class="card p-4 shadow" style="max-width: 900px; width: 100%;">
+            <h2 th:text="${item.title}"></h2>
+            <b>Краток опис:</b>
+            <div th:text="${item.description}"></div>
+            <b>Датум:</b>
+            <div th:text="${item.date}"></div>
+            <b>Општина:</b>
+            <span th:text="${item.location.municipality}"></span>
+            <b>Место:</b>
+            <div th:text="${item.place}"></div>
+
+            <b>Контакт телефон:</b>
+            <div th:text="${item.phoneNumber}"></div>
+
+            <img style="width: 250px" class="img-fluid rounded mb-3"
+                 th:if="${item.image != null}"
+                 th:src="@{'/uploads/' + ${item.image}}"
+                 alt="Item Image">
+            <div th:if="${item.itemStatus.name()=='FOUND'}" class="alert alert-success mt-2">✅ Овој предмет е пронајден</div>
+
+            <div class="mt-3 d-flex gap-2 justify-content-end">
+              <p th:if="${item.itemStatus.name()=='LOST'}" style="color: darkblue; font-weight: bolder">Доколку изгубеното е пронајдено селектирајте соодветно.</p>
+              <form th:if="${item.itemStatus.name()=='LOST'}" th:action="@{'/items/found/{id}'(id=${item.id})}" method="post">
+                <button type="submit" class="mt-2 btn btn-outline-success">Пронајдено</button>
+              </form>
+              <th:block th:if="${item.itemStatus.name()=='LOST'}">
+                <a class="mt-2 btn btn-outline-primary" th:href="@{'/items/edit/{id}'(id=${item.getId()})}">Измени</a>
+
+              </th:block>
+              <form th:if="${item.itemStatus.name()=='LOST'}" th:action="@{'/items/delete/{id}'(id=${item.getId()})}" th:method="DELETE">
+                <button type="submit" class="mt-2 btn btn-outline-danger">Избриши</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
